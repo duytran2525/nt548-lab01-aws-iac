@@ -1,0 +1,35 @@
+name: Lab 01 offline validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify historical checks without an AWS account
+        run: python tests/check_evidence.py
+      - name: Validate network modules using a mock provider
+        working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false -backend=false -lockfile=readonly
+          terraform validate
+          terraform test -no-color
+      - name: Lint the parent and nested stacks
+        run: |
+          python -m pip install cfn-lint==1.63.0
+          cfn-lint -t cloudformation/template.yml cloudformation/modules/*.yml
+      - name: Check ingress, IMDSv2 and EBS policies
+        run: python scripts/checkov.py

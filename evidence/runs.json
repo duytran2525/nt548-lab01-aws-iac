@@ -1,0 +1,99 @@
+[
+  {
+    "id": 49240801353,
+    "head_sha": "d5b964f4d10240003a280c6270a196505bc84e19",
+    "head_branch": "nt548/8d-devops",
+    "run_number": 4,
+    "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-14T08:05:06Z",
+    "updated_at": "2026-12-14T08:20:48Z",
+    "conclusion": "success",
+    "name": "NT548 Lab 2 Terraform on AWS",
+    "jobs": [
+      {
+        "id": 151488066425,
+        "name": "checks",
+        "conclusion": "success",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353/job/151488066425",
+        "good_steps": [
+          "Check Terraform access policies"
+        ]
+      },
+      {
+        "id": 151488248768,
+        "name": "terraform",
+        "conclusion": "success",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353/job/151488248768",
+        "good_steps": [
+          "Apply or remove the dedicated lab VPC"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16729458611,
+        "name": "nt548-lab-terraform-evidence",
+        "expired": false,
+        "size_in_bytes": 516,
+        "expires_at": "2027-03-14T08:05:08Z"
+      }
+    ]
+  },
+  {
+    "id": 49241362669,
+    "head_sha": "0b53563d53a975e381067f8b16348803b920a1cd",
+    "head_branch": "nt548/8d-devops",
+    "run_number": 6,
+    "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49241362669",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-14T08:08:49Z",
+    "updated_at": "2026-12-14T08:32:24Z",
+    "conclusion": "success",
+    "name": "NT548 Lab AWS Academy",
+    "jobs": [
+      {
+        "id": 151494670845,
+        "name": "academy",
+        "conclusion": "success",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49241362669/job/151494670845",
+        "good_steps": [
+          "Retrieve CodeCommit templates and run cfn-lint"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16729789862,
+        "name": "nt548-cloudformation-evidence",
+        "expired": false,
+        "size_in_bytes": 629,
+        "expires_at": "2027-03-14T08:08:50Z"
+      }
+    ]
+  },
+  {
+    "id": 49243316978,
+    "head_sha": "0b53563d53a975e381067f8b16348803b920a1cd",
+    "head_branch": "nt548/8d-devops",
+    "run_number": 7,
+    "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49243316978",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-14T08:21:14Z",
+    "updated_at": "2026-12-14T08:33:10Z",
+    "conclusion": "success",
+    "name": "NT548 Lab AWS Academy",
+    "jobs": [
+      {
+        "id": 151500869748,
+        "name": "academy",
+        "conclusion": "success",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49243316978/job/151500869748",
+        "good_steps": [
+          "Verify Academy permissions and capacity"
+        ]
+      }
+    ],
+    "artifacts": []
+  }
+]
