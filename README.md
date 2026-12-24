@@ -32,7 +32,7 @@ flowchart LR
 
 ## Kiểm tra mã trước khi tạo tài nguyên
 
-Cần Terraform 1.12.2, Python 3.12, Docker và kết nối tới kho provider, PyPI và image. Khởi tạo trong môi trường Python riêng. Hai test Terraform dùng mock provider. Test thứ nhất kiểm tra vùng mặc định khi lập kế hoạch. Test thứ hai yêu cầu biến `operator_cidr` bác bỏ `0.0.0.0/0`.
+Cần Terraform 1.12.2, Python 3.12, Docker và kết nối tới kho provider, PyPI và image. Khởi tạo trong môi trường Python riêng. Năm test Terraform dùng mock provider. [topology.tftest.hcl](terraform/tests/topology.tftest.hcl) kiểm tra vùng mặc định và yêu cầu biến `operator_cidr` bác bỏ `0.0.0.0/0`. [modules.tftest.hcl](terraform/tests/modules.tftest.hcl) kiểm tra CIDR, hai tuyến mặc định, vị trí NAT Gateway, nguồn SSH, nhóm mặc định rỗng, IPv4 công khai, IMDSv2 và mã hóa ổ đĩa. Kết nối thật chỉ được xác nhận bằng `verify.py` trên AWS.
 
 ```bash
 python -m pip install cfn-lint==1.63.0
@@ -44,7 +44,7 @@ cfn-lint -t cloudformation/template.yml cloudformation/modules/*.yml
 python scripts/checkov.py
 ```
 
-Có thể chạy [workflow kiểm tra](.github/workflows/validate.yml) bằng tay. Nó không tạo tài nguyên. Checkov chỉ chọn ba chính sách `CKV_AWS_24`, `CKV_AWS_79` và `CKV_AWS_8`. Tám kết quả đạt trong lượt gốc là các lần kiểm trên tài nguyên liên quan.
+[Workflow kiểm tra](.github/workflows/validate.yml) chạy khi push lên `main`, khi mở pull request hoặc khi chạy bằng tay. Nó không tạo tài nguyên. Từ ngày 25/12/2026, Checkov chạy toàn bộ chính sách Terraform. Sáu chính sách được bỏ qua, lý do ghi trong [checkov.py](scripts/checkov.py). Lượt AWS ngày 14/12/2026 chỉ chọn ba chính sách `CKV_AWS_24`, `CKV_AWS_79` và `CKV_AWS_8`, với tám kết quả đạt trên các tài nguyên liên quan.
 
 ## Triển khai có kiểm soát
 
@@ -60,4 +60,4 @@ Có thể chạy [workflow kiểm tra](.github/workflows/validate.yml) bằng ta
 | [CloudFormation](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49241362669) | [cloudformation.json](evidence/cloudformation.json) | Taskcat tạo được stack, 10/10 phép kiểm mạng, đã xóa stack cha và con. |
 | [Kiểm kê](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49243316978) | [preflight.json](evidence/preflight.json) | Không còn VPC và EC2 của lab tại thời điểm kiểm kê. |
 
-Bản tách lấy mã hạ tầng từ [thư mục Lab 1 của nhóm](https://github.com/duytran2525/nt548-8d-copilot/tree/13a867d628d692a778716adcf7db0bd21ace97d9/labs/01). Các lượt AWS diễn ra trước khi tách repo. Link gốc cần quyền đọc repo đồ án. Chương trình kiểm tra cục bộ chỉ đối chiếu bằng chứng đã lưu.
+Bản tách lấy mã hạ tầng từ [thư mục Lab 1 của nhóm](https://github.com/duytran2525/nt548-8d-copilot/tree/13a867d628d692a778716adcf7db0bd21ace97d9/labs/01). Các lượt AWS diễn ra trước khi tách repo. [Lịch sử gốc của mã Lab 1](https://github.com/duytran2525/nt548-8d-copilot/commits/13a867d628d692a778716adcf7db0bd21ace97d9/labs/01) gồm tám commit từ ngày 01/12 đến 14/12/2026. Repo này được tách ngày 24/12/2026. Chương trình kiểm tra cục bộ chỉ đối chiếu bằng chứng đã lưu.
