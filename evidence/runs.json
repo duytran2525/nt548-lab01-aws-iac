@@ -18,7 +18,9 @@
         "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353/job/151488066425",
         "good_steps": [
           "Check Terraform access policies"
-        ]
+        ],
+        "started_at": "2026-12-14T08:08:08Z",
+        "completed_at": "2026-12-14T08:08:28Z"
       },
       {
         "id": 151488248768,
@@ -27,7 +29,9 @@
         "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353/job/151488248768",
         "good_steps": [
           "Apply or remove the dedicated lab VPC"
-        ]
+        ],
+        "started_at": "2026-12-14T08:08:29Z",
+        "completed_at": "2026-12-14T08:20:47Z"
       }
     ],
     "artifacts": [
@@ -59,7 +63,9 @@
         "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49241362669/job/151494670845",
         "good_steps": [
           "Retrieve CodeCommit templates and run cfn-lint"
-        ]
+        ],
+        "started_at": "2026-12-14T08:20:49Z",
+        "completed_at": "2026-12-14T08:32:24Z"
       }
     ],
     "artifacts": [
@@ -91,7 +97,9 @@
         "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49243316978/job/151500869748",
         "good_steps": [
           "Verify Academy permissions and capacity"
-        ]
+        ],
+        "started_at": "2026-12-14T08:32:26Z",
+        "completed_at": "2026-12-14T08:33:10Z"
       }
     ],
     "artifacts": []

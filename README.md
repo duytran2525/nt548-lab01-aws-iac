@@ -49,7 +49,7 @@ python scripts/checkov.py
 ## Triển khai có kiểm soát
 
 1. Mở [docs/AWS.md](docs/AWS.md), kiểm tra profile, ngân sách và quyền trước khi chọn Terraform hoặc CloudFormation. Mỗi phương án chạy trên mạng riêng. Chi phí phát sinh khi tạo tài nguyên.
-2. Sau khi hai máy sẵn sàng trong SSM, chạy [verify.py](scripts/verify.py) với outputs của đúng lượt. Đọc hướng dẫn về hai phiên đăng nhập từ máy thử. Không hạ mức giới hạn SSH để xử lý lỗi.
+2. Sau khi hai máy sẵn sàng trong SSM, chạy [verify.py](scripts/verify.py) với outputs của đúng lượt. Khi chạy riêng, script ghi tám dòng PASS. Hai dòng đăng nhập SSH chỉ có khi đặt `LAB_OPERATOR_INSTANCE`, nên báo cáo ghi đủ mười. Đọc hướng dẫn về hai phiên đăng nhập từ máy thử trong [docs/AWS.md](docs/AWS.md). Không hạ mức giới hạn SSH để xử lý lỗi.
 3. Đối chiếu kết quả và dọn mạng theo đúng công cụ. Chờ NAT được xóa và kiểm tra EIP trước khi chuyển phương án. Giữ state, khóa và thông tin tài khoản ngoài Git.
 
 ## Nguồn minh chứng
