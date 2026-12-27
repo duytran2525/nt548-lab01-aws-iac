@@ -1,5 +1,42 @@
 [
   {
+    "id": 49239075438,
+    "head_sha": "45d7ef8371d27745abc9031119637bd36a40d8bd",
+    "head_branch": "nt548/8d-devops",
+    "run_number": 3,
+    "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49239075438",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-14T07:53:20Z",
+    "updated_at": "2026-12-14T08:03:32Z",
+    "conclusion": "failure",
+    "name": "NT548 Lab 2 Terraform on AWS",
+    "failure": "SSH from the runner to the public EC2 instance timed out; the run destroyed all 23 resources before the next attempt added a one-time SSH client",
+    "jobs": [
+      {
+        "id": 151481093759,
+        "name": "checks",
+        "conclusion": "success",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49239075438/job/151481093759",
+        "good_steps": [
+          "Check Terraform access policies"
+        ],
+        "started_at": "2026-12-14T07:53:44Z",
+        "completed_at": "2026-12-14T07:54:12Z"
+      },
+      {
+        "id": 151481332685,
+        "name": "terraform",
+        "conclusion": "failure",
+        "html_url": "https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49239075438/job/151481332685",
+        "failed_steps": [
+          "Apply or remove the dedicated lab VPC"
+        ],
+        "started_at": "2026-12-14T07:54:13Z",
+        "completed_at": "2026-12-14T08:03:32Z"
+      }
+    ]
+  },
+  {
     "id": 49240801353,
     "head_sha": "d5b964f4d10240003a280c6270a196505bc84e19",
     "head_branch": "nt548/8d-devops",

@@ -49,7 +49,7 @@ python scripts/checkov.py
 ## Triển khai có kiểm soát
 
 1. Mở [docs/AWS.md](docs/AWS.md), kiểm tra profile, ngân sách và quyền trước khi chọn Terraform hoặc CloudFormation. Mỗi phương án chạy trên mạng riêng. Chi phí phát sinh khi tạo tài nguyên.
-2. Sau khi hai máy sẵn sàng trong SSM, chạy [verify.py](scripts/verify.py) với outputs của đúng lượt. Khi chạy riêng, script ghi tám dòng PASS. Hai dòng đăng nhập SSH chỉ có khi đặt `LAB_OPERATOR_INSTANCE`, nên báo cáo ghi đủ mười. Đọc hướng dẫn về hai phiên đăng nhập từ máy thử trong [docs/AWS.md](docs/AWS.md). Không hạ mức giới hạn SSH để xử lý lỗi.
+2. Sau khi hai máy sẵn sàng trong SSM, chạy [verify.py](scripts/verify.py) với outputs của đúng lượt. Khi chạy riêng, script ghi tám dòng PASS. Hai dòng đăng nhập SSH chỉ có khi đặt cả `LAB_OPERATOR_INSTANCE` và `LAB_OPERATOR_GROUP`, nên báo cáo ghi đủ mười. Chỉ đặt biến thứ nhất thì script dừng với `KeyError`. Đọc hướng dẫn về hai phiên đăng nhập từ máy thử trong [docs/AWS.md](docs/AWS.md). Không hạ mức giới hạn SSH để xử lý lỗi.
 3. Đối chiếu kết quả và dọn mạng theo đúng công cụ. Chờ NAT được xóa và kiểm tra EIP trước khi chuyển phương án. Giữ state, khóa và thông tin tài khoản ngoài Git.
 
 ## Nguồn minh chứng
@@ -58,6 +58,7 @@ python scripts/checkov.py
 |---|---|---|
 | [Terraform](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49240801353) | [terraform.json](evidence/terraform.json) | 23 tài nguyên tạo, 23 hủy, 10/10 phép kiểm mạng. |
 | [CloudFormation](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49241362669) | [cloudformation.json](evidence/cloudformation.json) | Taskcat tạo được stack, 10/10 phép kiểm mạng, đã xóa stack cha và con. |
+| [Terraform, lượt lỗi](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49239075438) | [runs.json](evidence/runs.json) | SSH từ runner tới EC2 public hết thời gian chờ ở bước apply. Nhóm thu hồi đủ 23 tài nguyên, rồi thêm máy khách SSH dùng một lần cho các lượt sau. |
 | [Kiểm kê](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49243316978) | [preflight.json](evidence/preflight.json) | Không còn VPC và EC2 của lab tại thời điểm kiểm kê. |
 
 Bản tách lấy mã hạ tầng từ [thư mục Lab 1 của nhóm](https://github.com/duytran2525/nt548-8d-copilot/tree/13a867d628d692a778716adcf7db0bd21ace97d9/labs/01). Các lượt AWS diễn ra trước khi tách repo. [Lịch sử gốc của mã Lab 1](https://github.com/duytran2525/nt548-8d-copilot/commits/13a867d628d692a778716adcf7db0bd21ace97d9/labs/01) gồm tám commit từ ngày 01/12 đến 14/12/2026. Repo này được tách ngày 24/12/2026. Chương trình kiểm tra cục bộ chỉ đối chiếu bằng chứng đã lưu.

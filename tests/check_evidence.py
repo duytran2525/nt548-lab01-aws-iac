@@ -16,10 +16,20 @@ def load(name):
 
 
 runs = {int(r["id"]): r for r in load("runs.json")}
+# The report names one failed run: SSH from the runner to the public instance timed out.
+FAILED_RUNS = {49239075438: ("terraform", "Apply or remove the dedicated lab VPC")}
 for rid, info in runs.items():
+    check(info["html_url"].endswith("/" + str(rid)), f"Run URL {rid}")
+    if rid in FAILED_RUNS:
+        job_name, step = FAILED_RUNS[rid]
+        failed = [j for j in info["jobs"] if j["conclusion"] == "failure"]
+        check(info["conclusion"] == "failure" and info.get("failure"), f"Failed run {rid}")
+        check([j["name"] for j in failed] == [job_name] and failed[0]["failed_steps"] == [step],
+              f"Failed run {rid} job and step")
+        continue
     check(info["conclusion"] == "success" and info["jobs"] and
           all(j["conclusion"] == "success" for j in info["jobs"]), f"Run {rid}")
-    check(info["html_url"].endswith("/" + str(rid)), f"Run URL {rid}")
+check(set(FAILED_RUNS) <= set(runs), "failed run listed in runs.json")
 
 checks = (
     "PASS VPC and public/private subnets",
@@ -64,3 +74,4 @@ for key in ("Remaining lab instances", "Remaining lab VPCs", "Active or deleting
             "EIPs allocated", "Active test stacks", "Temporary template buckets"):
     check(key + " 0" in audit, key)
 print("PASS Checkov 8/8, Terraform 23 created & destroyed, Taskcat and post-run inventory")
+print("PASS failed run 49239075438 recorded at the Terraform apply step")
